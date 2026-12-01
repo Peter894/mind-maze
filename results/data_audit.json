@@ -1,0 +1,35 @@
+{
+  "original_total": 5184,
+  "included": {
+    "train": 1554,
+    "validation": 774,
+    "test": 2368
+  },
+  "class_counts": {
+    "train": {
+      "0": 385,
+      "1": 392,
+      "2": 378,
+      "3": 399
+    },
+    "validation": {
+      "0": 187,
+      "1": 199,
+      "2": 196,
+      "3": 192
+    },
+    "test": {
+      "0": 593,
+      "1": 590,
+      "2": 600,
+      "3": 585
+    }
+  },
+  "input_shape": [
+    22,
+    500
+  ],
+  "excluded": 488,
+  "manifest_sha256": "87a3505f004e3daceadcfc35703d82472321416c4f72dd9ba67a37d678a551c5",
+  "config_sha256": "e42a49790254a17d4e706043b2b4413415f0b0d2e7229768ee20401d2a4f692d"
+}

@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-01T00:47:01.312868+00:00",
+  "seed": 42,
+  "best_epoch": 141,
+  "epochs_run": 150,
+  "best_validation_loss": 1.018999457359314,
+  "validation_accuracy": 0.5490956072351422,
+  "threshold": 0.45,
+  "validation_policy": {
+    "threshold": 0.45,
+    "total": 774,
+    "accepted": 418,
+    "correct": 299,
+    "wrong": 119,
+    "skipped": 356,
+    "coverage": 0.5400516795865633,
+    "accepted_accuracy": 0.715311004784689,
+    "wrong_per_total": 0.15374677002583978,
+    "correct_per_total": 0.3863049095607235
+  },
+  "device": "cpu",
+  "cpu_threads": 4,
+  "parameters": 2420,
+  "training_seconds": 1081.5408055000007,
+  "checkpoint_sha256": "df4cf37f2f5ca7265fec3a9bbc2a5110dee302869ccf1a5866c621c6086af064",
+  "config_sha256": "e42a49790254a17d4e706043b2b4413415f0b0d2e7229768ee20401d2a4f692d",
+  "normalization_sha256": "4f2683a84be15f82d6a716beb3234b342c8c8f0496b1dd147a3c130c00f797da",
+  "manifest_sha256": "87a3505f004e3daceadcfc35703d82472321416c4f72dd9ba67a37d678a551c5",
+  "model_source_sha256": "dee0b342278b86a9959df21ea8b2e661028b1e52eb281c35413f1d350f894096",
+  "test_used_for_selection": false
+}

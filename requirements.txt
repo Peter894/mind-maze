@@ -1,0 +1,12 @@
+# Portable project dependencies; exact tested macOS versions are in requirements-lock.txt.
+numpy>=2.0,<3
+scipy>=1.12,<2
+scikit-learn>=1.4,<2
+torch>=2.2,<3
+matplotlib>=3.8,<4
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6,<8
+reportlab>=4,<5
+pillow>=10
+

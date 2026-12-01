@@ -1,0 +1,19 @@
+# Local data and environments
+work/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+# Private submission material must never enter this repository
+paper/
+reference/
+private/
+*.pdf
+*.docx
+*.zip
+src/build_report.py
+# Credentials
+.env
+.env.*

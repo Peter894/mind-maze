@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Maze · EEG command replay</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="brandmark" aria-hidden="true">↟</span><div><div class="eyebrow">AI 501 / MOTOR IMAGERY EXPERIMENT</div><h1>Mind Maze<span>.</span></h1></div></div>
+    <div class="tag"><i></i> Recorded EEG playback</div>
+  </header>
+  <section class="intro"><h2>When should a computer wait?</h2><p>One brain-signal decoder. Two ways to act. Replay the same recorded trials and see what changes when uncertain commands are skipped.</p></section>
+  <div id="error" class="error" hidden></div>
+  <section class="toolbar" aria-label="Playback controls">
+    <label>Participant <select id="subject" aria-label="Participant"></select></label>
+    <label>View <select id="view" aria-label="Policy view"><option value="both">Compare both</option><option value="always">Always move</option><option value="gated">Wait when unsure</option></select></label>
+    <div class="buttons"><button id="play" class="primary">▶ Play</button><button id="step">Step →</button><button id="reset">↺ Reset</button></div>
+    <label>Playback <select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option value="700" selected>Normal</option><option value="250">Fast</option></select></label>
+    <span class="progress" id="progress">Waiting for data</span>
+  </section>
+  <section class="signalstrip" aria-label="Current recorded trial">
+    <div><span class="small-label">RECORDED IMAGERY LABEL</span><strong id="label">—</strong></div>
+    <span class="flow" aria-hidden="true">→</span>
+    <div><span class="small-label">MODEL PREDICTION</span><strong id="prediction">—</strong></div>
+    <div class="confidence"><span class="small-label">CONFIDENCE SCORE</span><strong id="confidence">—</strong><div class="meter"><span id="meter"></span></div></div>
+    <div class="provenance"><span class="small-label">RECORDING</span><span id="trialid">Press Step or Play to begin</span><small>Labels score predictions; they do not steer the character.</small></div>
+  </section>
+  <section class="mazes" id="mazes">
+    <article class="maze-card" id="always-card">
+      <div class="card-head"><div><span class="small-label">POLICY 01</span><h3>Always move</h3></div><span class="pill">Every prediction</span></div>
+      <canvas id="always-canvas" width="780" height="540" aria-label="Maze showing every predicted command"></canvas>
+      <div class="action" id="always-action" aria-live="polite">Ready for the first recording</div>
+      <div class="counters" id="always-counters"></div>
+    </article>
+    <article class="maze-card" id="gated-card">
+      <div class="card-head"><div><span class="small-label">POLICY 02</span><h3>Wait when unsure</h3></div><span class="pill gold" id="threshold">Threshold —</span></div>
+      <canvas id="gated-canvas" width="780" height="540" aria-label="Maze showing only confident predicted commands"></canvas>
+      <div class="action" id="gated-action" aria-live="polite">Ready for the first recording</div>
+      <div class="counters" id="gated-counters"></div>
+    </article>
+  </section>
+  <div class="legend"><span><b class="dot teal"></b> Character</span><span><b class="dot gold-dot"></b> Exit marker</span><span>Left hand ← &nbsp; Right hand → &nbsp; Feet ↑ &nbsp; Tongue ↓</span></div>
+  <section class="below">
+    <article class="panel"><h3>Explore a moment</h3><p>Jump to an illustrative trial for this participant. Each jump resets the mazes; examples are not a new evaluation.</p><div class="example-buttons"><button id="example-correct">Correct + accepted</button><button id="example-wrong">Wrong + accepted</button><button id="example-wait">Skipped command</button></div><p id="example-note" class="muted" aria-live="polite">Sequential replay starts with the first eligible trial.</p><h4>Recent commands</h4><ol id="history"><li class="muted">No commands played yet.</li></ol></article>
+    <article class="panel"><div class="results-heading"><h3>The full test, not just this replay</h3><span id="test-n" class="pill"></span></div><p>All nine participants, held-out session E. The waiting threshold was selected on validation recordings only.</p><div class="table-wrap"><table><thead><tr><th>Measure</th><th>Always move</th><th>Wait when unsure</th></tr></thead><tbody id="results"></tbody></table></div><small>Fewer wrong commands can come at the cost of fewer correct commands. Read accuracy and coverage together.</small></article>
+  </section>
+  <footer><strong>A demonstration of decoding, not live mind reading.</strong> These recordings were collected during instructed imagery, not maze play. Wall collisions and reaching the exit are illustrative, not navigation-performance results. Playback speed is not inference latency. Confidence scores are uncalibrated.<div>Eric Peterson · AI 501 · BCI-IV 2a / BNCI 2014-001</div></footer>
+</main>
+<script src="replay_data.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>

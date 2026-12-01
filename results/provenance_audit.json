@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source_files_rehashed": 18,
+  "checks": [
+    "All local raw files match recorded download byte counts and SHA-256 values.",
+    "First included A01T training epoch independently re-extracted from original MATLAB file using trial onset plus 500 samples and 1000-sample duration.",
+    "Re-extracted filtered, downsampled and normalized epoch matches the cached training array exactly.",
+    "Re-extracted training label matches the original MATLAB class after zero-based conversion."
+  ],
+  "limitation": "Hashes identify the retrieved source files. Independent provider hashes were not available or claimed."
+}

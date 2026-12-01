@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "All 5,184 IDs, artifact decisions, 2-6 second epochs and run/session splits verified",
+    "Cached label alignment and finite input shapes verified; training channels have mean 0 and SD 1",
+    "Threshold equality, all-abstained accuracy and correct/wrong/skipped accounting pass",
+    "Locked files unchanged; threshold recomputed from validation; test metrics independently recomputed",
+    "Fresh model reload reproduces ALL test probabilities; max absolute difference 0",
+    "Saved model respects spatial and classifier weight constraints",
+    "Every browser replay record matches an actual held-out test prediction"
+  ]
+}
